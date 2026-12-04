@@ -1,3 +1,10 @@
+## [1.0.19](https://github.com/KhanhTQ-Organization/com.ktgame.core/compare/v1.0.18...v1.0.19) (2026-12-04)
+
+
+### Bug Fixes
+
+* update PublisherCatalog ([29e3850](https://github.com/KhanhTQ-Organization/com.ktgame.core/commit/29e3850c1a31ba0331602af60f4f2ac998a87ef3))
+
 ## [1.0.18](https://github.com/KhanhTQ-Organization/com.ktgame.core/compare/v1.0.17...v1.0.18) (2026-11-17)
 
 
