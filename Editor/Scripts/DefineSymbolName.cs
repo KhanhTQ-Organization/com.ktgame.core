@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace com.ktgame.core.editor
 {
 	public struct DefineSymbolName
@@ -23,5 +25,18 @@ namespace com.ktgame.core.editor
 		public const string DS_PUBLISHER_HIGAME = "PUBLISHER_HIGAME";
 		
 		public const string DS_PUBLISHER_INHOUSE = "PUBLISHER_INHOUSE";
+
+		public const string DS_PUBLISHER_IKAME = "PUBLISHER_IKAME";
+
+		public const string DS_PUBLISHER_ROCKET = "PUBLISHER_ROCKET";
+		
+		public static readonly IReadOnlyDictionary<PublisherType, string> PublisherSymbols =
+			new Dictionary<PublisherType, string>
+			{
+				{ PublisherType.ABI, DS_PUBLISHER_ABI },
+				{ PublisherType.INHOUSE, DS_PUBLISHER_INHOUSE },
+				{ PublisherType.IKAME, DS_PUBLISHER_IKAME },
+				{ PublisherType.ROCKET, DS_PUBLISHER_ROCKET },
+			};
 	}
 }

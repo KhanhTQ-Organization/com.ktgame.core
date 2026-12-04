@@ -87,7 +87,7 @@ MonoBehaviour:
   FirebaseVersion: 12.2.1
   MediationFlag: 3
   AnalyticsProvider: 3
-  PublisherTypeAndroid: 2
+  PublisherTypeAndroid: 1
   ProductNameAndroid: BuildFight
   VersionNameAndroid: 0.0.3
   VersionCodeAndroid: 3

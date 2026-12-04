@@ -1,6 +1,6 @@
 {
   "name": "com.ktgame.core",
-  "version": "1.0.18",
+  "version": "1.1.0",
   "displayName": "com.ktgame.core",
   "description": "KTgame Core",
   "author": {
@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "com.ktgame.unitask": "1.0.4",
-    "com.ktgame.foundation": "1.0.10"
+    "com.ktgame.foundation": "1.0.10",
+    "com.ktgame.sirenix.odin": "1.0.1"
   },
   "publishConfig": {
     "registry": "http://3.25.115.5:4873"

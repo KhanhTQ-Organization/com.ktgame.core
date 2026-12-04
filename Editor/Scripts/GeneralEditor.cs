@@ -67,23 +67,10 @@ namespace com.ktgame.core.editor
 			}
 		}
 		
-		private static void ApplyPublisherDefines(PublisherType value, NamedBuildTarget target)
+		private static System.Collections.Generic.IEnumerable<ValueDropdownItem<string>> Publishers()
 		{
-			DefineSymbolsEditor.RemoveDefineSymbol(DefineSymbolName.DS_PUBLISHER_ABI, target);
-			DefineSymbolsEditor.RemoveDefineSymbol(DefineSymbolName.DS_PUBLISHER_HIGAME, target);
-			DefineSymbolsEditor.RemoveDefineSymbol(DefineSymbolName.DS_PUBLISHER_INHOUSE, target);
-			switch (value)
-			{
-				case PublisherType.ABI:
-					DefineSymbolsEditor.AddDefineSymbol(DefineSymbolName.DS_PUBLISHER_ABI, target);
-					break;
-				case PublisherType.HIGAME:
-					DefineSymbolsEditor.AddDefineSymbol(DefineSymbolName.DS_PUBLISHER_HIGAME, target);
-					break;
-				case PublisherType.INHOUSE:
-					DefineSymbolsEditor.AddDefineSymbol(DefineSymbolName.DS_PUBLISHER_INHOUSE, target);
-					break;
-			}
+			foreach (var studio in PublisherCatalog.All)
+				yield return new ValueDropdownItem<string>(studio.displayName, studio.id);
 		}
 
 		[PropertySpace(SpaceBefore = 15)]
@@ -100,15 +87,17 @@ namespace com.ktgame.core.editor
 		[TabGroup("Platform", "Android", SdfIconType.Robot)]
 		[Title("Android Build Configurations", "Manage app info and builds", TitleAlignments.Left)]
 		[BoxGroup("Platform/Android/Settings", ShowLabel = false)]
-		[LabelText("Publisher:"), ShowInInspector, EnumPaging]
+		[LabelText("Publisher:"), ShowInInspector, ValueDropdown(nameof(Publishers))]
 		[Tooltip("Select the publisher. This will automatically add corresponding scripting define symbols.")]
-		public PublisherType PublisherAndroid
+		public string PublisherAndroid
 		{
-			get => _setting.PublisherTypeAndroid;
+			get => PublisherCatalog.Selected(NamedBuildTarget.Android)?.id ?? _setting.PublisherTypeAndroid.ToString();
 			set
 			{
-				_setting.PublisherTypeAndroid = value;
-				ApplyPublisherDefines(value, NamedBuildTarget.Android);
+				if (System.Enum.TryParse<PublisherType>(value, out var legacy)) _setting.PublisherTypeAndroid = legacy;
+				EditorUtility.SetDirty(_setting);
+				PublisherCatalog.Select(value, NamedBuildTarget.Android);
+				AssetDatabase.SaveAssets();
 			}
 		}
 
@@ -268,7 +257,7 @@ namespace com.ktgame.core.editor
 		[Button(" Build APK", ButtonSizes.Large, Icon = SdfIconType.FileZip)]
 		private void BuildAPK()
 		{
-			//LamaEditor.BuildAndroid();
+			
 		}
 
 		[ButtonGroup("Platform/Android/Builds")]
@@ -276,7 +265,7 @@ namespace com.ktgame.core.editor
 		[Button(" Build AAB", ButtonSizes.Large, Icon = SdfIconType.Box)]
 		private void BuildAab()
 		{
-			//LamaEditor.BuildAndroid(true);
+		
 		}
 #endregion
 
@@ -284,14 +273,16 @@ namespace com.ktgame.core.editor
 		[TabGroup("Platform", "Ios", SdfIconType.Apple)]
 		[Title("iOS Build Configurations", "Manage app info for iOS", TitleAlignments.Left)]
 		[BoxGroup("Platform/Ios/Settings", ShowLabel = false)]
-		[LabelText("Publisher:"), ShowInInspector, EnumPaging]
-		public PublisherType PublisherIos
+		[LabelText("Publisher:"), ShowInInspector, ValueDropdown(nameof(Publishers))]
+		public string PublisherIos
 		{
-			get => _setting.PublisherTypeIos;
+			get => PublisherCatalog.Selected(NamedBuildTarget.iOS)?.id ?? _setting.PublisherTypeIos.ToString();
 			set
 			{
-				_setting.PublisherTypeIos = value;
-				ApplyPublisherDefines(value, NamedBuildTarget.iOS);
+				if (System.Enum.TryParse<PublisherType>(value, out var legacy)) _setting.PublisherTypeIos = legacy;
+				EditorUtility.SetDirty(_setting);
+				PublisherCatalog.Select(value, NamedBuildTarget.iOS);
+				AssetDatabase.SaveAssets();
 			}
 		}
 
