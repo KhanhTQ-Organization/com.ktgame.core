@@ -24,11 +24,12 @@ MonoBehaviour:
     - Name: FormatMediationFlag
       Entry: 7
       Data: 0|System.Collections.Generic.Dictionary`2[[com.ktgame.core.IAAMediationFlag,
-        com.ktgame.core],[com.ktgame.core.IAAFormatType, com.ktgame.core]], mscorlib
+        com.ktgame.ads.core],[com.ktgame.core.IAAFormatType, com.ktgame.ads.core]],
+        mscorlib
     - Name: comparer
       Entry: 7
       Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[com.ktgame.core.IAAMediationFlag,
-        com.ktgame.core]], mscorlib
+        com.ktgame.ads.core]], mscorlib
     - Name: 
       Entry: 12
       Data: 0
