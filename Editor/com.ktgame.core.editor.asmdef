@@ -2,7 +2,8 @@
     "name": "com.ktgame.core.editor",
     "rootNamespace": "com.ktgame.core.editor",
     "references": [
-        "com.ktgame.core"
+        "com.ktgame.core",
+        "GUID:9143ca71e461785429d9c02898cbb7ef"
     ],
     "includePlatforms": [
         "Editor"

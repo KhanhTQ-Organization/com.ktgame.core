@@ -15,7 +15,8 @@
   "dependencies": {
     "com.ktgame.unitask": "1.0.4",
     "com.ktgame.foundation": "1.0.10",
-    "com.ktgame.sirenix.odin": "1.0.1"
+    "com.ktgame.sirenix.odin": "1.0.1",
+    "com.ktgame.ads.core": "1.1.0"
   },
   "publishConfig": {
     "registry": "http://3.25.115.5:4873"
